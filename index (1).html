@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أرجوان | استوديو الرسم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.min.js"></script>
+<style>
+:root{--ink:#4a2152;--plum:#7a3b7e;--orchid:#b385c0;--rose:#f3c9c0;--peach:#fbe3d3;--cream:#fdf1e7;--paper:#fffaf5;--wood:#c9955f;--wood2:#e8c49a;--wood3:#8f5f35;--text:#4a3550}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:Tajawal,sans-serif;background:var(--cream);color:var(--text);line-height:1.8;font-size:17px}
+h1,h2,h3{font-family:'Aref Ruqaa',serif;color:var(--plum);line-height:1.3}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--orchid);outline-offset:3px}
+.wrap{max-width:1100px;margin:auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:rgba(253,241,231,.92);backdrop-filter:blur(8px)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;min-height:72px;gap:12px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none}
+.logo b{font-family:'Aref Ruqaa';font-size:36px;color:var(--plum);line-height:1}
+.logo small{display:block;font-size:12px;color:#8a6a8f;line-height:1.3}
+nav ul{list-style:none;padding:0;display:flex;gap:6px}
+nav li a{display:block;padding:7px 18px;border-radius:999px;text-decoration:none;font-size:15px;color:var(--plum)}
+nav li a:hover,nav li a.on{background:var(--plum);color:#fff}
+.hero{background:radial-gradient(ellipse at 15% 40%,#f6c9b0 0,transparent 55%),radial-gradient(ellipse at 85% 20%,#f4d6e6 0,transparent 50%),var(--peach);padding:50px 0 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;min-height:430px}
+.hero h1{font-size:clamp(44px,7vw,72px)}
+.stroke{display:block;width:min(380px,90%);height:16px;margin:2px 0 14px}
+.hero p{max-width:26em;margin-bottom:26px;font-size:20px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:11px 26px;border-radius:999px;border:0;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;background:var(--plum);color:#fff}
+.btn i{font-style:normal;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#fff;color:var(--plum);font-size:15px}
+.btn.alt{background:transparent;border:2px solid var(--orchid);color:var(--plum)}
+.btn.wa{background:#1f9d55}
+.btn.sm{padding:6px 16px;font-size:14px}
+.btn.del{background:#a33a4a}
+.scene{position:relative;height:400px}
+.shelf{position:absolute;top:18px;inset-inline:6% 0;height:12px;background:linear-gradient(var(--wood2),var(--wood));border-radius:4px;box-shadow:0 6px 10px rgba(120,70,30,.2)}
+.fr{position:absolute;top:50px;width:84px;height:104px;background:var(--paper);border:6px solid var(--wood);box-shadow:0 6px 12px rgba(120,70,30,.25);padding:8px}
+.fr i{display:block;width:100%;height:100%}
+.f1{inset-inline-start:2%}.f1 i{background:radial-gradient(circle at 35% 35%,#b385c0 0 22%,transparent 23%),radial-gradient(circle at 60% 70%,#7a3b7e 0 26%,transparent 27%),#f4dbe3}
+.f2{inset-inline-start:22%;top:70px}.f2 i{background:linear-gradient(160deg,#f3c9c0,#d8a8c8)}
+.canvas{position:absolute;inset-inline-end:6%;top:110px;width:230px;height:230px;border:7px solid var(--wood);transform:rotate(-3deg);box-shadow:0 14px 24px rgba(120,70,30,.3);background:radial-gradient(circle at 25% 30%,#b385c0 0 30%,transparent 31%),radial-gradient(circle at 70% 25%,#f6b98b 0 28%,transparent 29%),radial-gradient(circle at 45% 80%,#8f4d9a 0 34%,transparent 35%),#f9e6dc}
+.canvas svg{position:absolute;inset:25% 30% 12%;width:40%;height:auto}
+.leg{position:absolute;bottom:20px;width:8px;height:150px;background:var(--wood3);border-radius:4px}
+.leg.a{inset-inline-end:26%;transform:rotate(8deg)}.leg.b{inset-inline-end:9%;transform:rotate(-8deg)}
+.chair{position:absolute;bottom:0;inset-inline-start:0;width:46%;height:120px;background:linear-gradient(#9a58a0,#7a3b7e);border-radius:46px 46px 14px 14px}
+.chair::after{content:"";position:absolute;inset-inline-end:14%;top:-26px;width:90px;height:60px;background:#f0e1d5;border-radius:16px;transform:rotate(-12deg)}
+.feats{background:var(--paper);border-radius:60px 60px 0 0/36px 36px 0 0;margin-top:20px;padding:22px 0}
+.feats .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;min-height:0}
+.feats b{display:block;font-size:26px}
+.feats span{font-size:14px;color:#7a5c80;line-height:1.5;display:block}
+section{padding:70px 0}
+section h2{font-size:42px;margin-bottom:6px}
+.sub{color:#8a6a8f;margin-bottom:32px}
+#gallery{background:linear-gradient(var(--paper),#f9e6d6)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:34px 26px}
+.frame{background:var(--paper);padding:10px;border:8px solid;border-image:linear-gradient(135deg,var(--wood2),var(--wood),var(--wood3)) 1;box-shadow:0 12px 20px rgba(120,70,30,.25);cursor:pointer;text-align:start;font:inherit;transition:transform .2s}
+.frame:hover{transform:translateY(-4px) rotate(.6deg)}
+.frame img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.frame span{display:block;margin-top:8px;font-size:14px;color:var(--plum);font-weight:700}
+dialog{border:0;border-radius:14px;padding:0;max-width:min(880px,94vw);width:100%;background:var(--paper);overflow:hidden}
+dialog::backdrop{background:rgba(50,20,60,.7)}
+.dlg{display:grid;grid-template-columns:1.2fr 1fr}
+.dlg img{width:100%;height:100%;max-height:80vh;object-fit:contain;background:#2e1838}
+.dlg div{padding:28px}
+.dlg h3{font-size:30px}
+.dlg p{margin-top:8px}
+.x{position:absolute;top:8px;inset-inline-start:10px;background:#fff;border:0;border-radius:50%;width:36px;height:36px;font-size:20px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.card{background:var(--paper);border-radius:22px;padding:24px;border-top:5px solid var(--orchid);box-shadow:0 8px 20px rgba(122,59,126,.14)}
+.card h3{font-size:27px}
+.card ul{list-style:none;padding:0;margin:12px 0}
+.card li{padding:3px 0;border-bottom:1px dashed #ecd2c2}
+.price{font-weight:700;color:var(--plum);font-size:20px;margin:10px 0}
+.empty{background:var(--paper);border:2px dashed var(--orchid);border-radius:22px;padding:34px;text-align:center;color:var(--plum);font-size:20px}
+#about{background:linear-gradient(135deg,#7a3b7e,#a15ba5);color:#fbeaf6}
+#about h2{color:#fff}
+#about .wrap{max-width:720px}
+#about p{margin-bottom:22px}
+#about .btn.alt{border-color:#f3c9c0;color:#fff}
+footer{background:var(--ink);color:#d9bfe0;text-align:center;padding:20px;font-size:14px}
+footer a{color:var(--rose)}
+#adminView{display:none;padding:40px 0;min-height:80vh}
+.panel{background:var(--paper);border-radius:18px;padding:24px;margin-bottom:24px;box-shadow:0 6px 18px rgba(122,59,126,.14)}
+.panel h3{font-size:28px;margin-bottom:12px}
+label{display:block;font-weight:700;font-size:14px;margin-top:10px}
+input,textarea{width:100%;padding:9px 12px;border:1.5px solid #dcc3e2;border-radius:10px;font:inherit;background:#fff}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid #f0dccd}
+.row img{width:46px;height:56px;object-fit:cover;margin-inline-end:10px}
+.msg{margin-top:10px;font-weight:700;color:var(--plum)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.scene{height:340px;max-width:380px;margin:auto;width:100%}.canvas{width:190px;height:190px}.dlg{grid-template-columns:1fr}nav ul li:nth-child(n+4){display:none}nav li a{padding:6px 12px;font-size:14px}.logo small{display:none}.feats span{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap"><a class="logo" href="#top"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3C9 10 7 24 20 37 33 24 31 10 20 3Z" fill="#b385c0"/><path d="M20 9v27" stroke="#7a3b7e" stroke-width="1.6"/></svg><span><b>أرجوان</b><small>مساحة للإبداع .. وللتعبير عن الذات</small></span></a>
+<ul><li><a class="on" href="#top">الرئيسية</a></li><li><a href="#gallery">المعرض</a></li><li><a href="#workshops">الورش</a></li><li><a href="#about">عن أرجوان</a></li><li><a href="#about">تواصل معنا</a></li></ul></div></nav>
+
+<div id="siteView">
+<header class="hero" id="top"><div class="wrap">
+<div>
+<h1>مرحباً بك في أرجوان</h1>
+<svg class="stroke" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10C70 3 190 3 297 8" stroke="#c9a0d4" stroke-width="8" stroke-linecap="round" fill="none"/></svg>
+<p>ورش فنية وتجارب إبداعية لرحلة أعمق مع ذاتك</p>
+<a class="btn" href="#workshops">اكتشفي ورشنا القادمة <i>←</i></a>
+</div>
+<div class="scene" aria-hidden="true">
+<div class="shelf"></div><div class="fr f1"><i></i></div><div class="fr f2"><i></i></div>
+<span class="leg a"></span><span class="leg b"></span>
+<div class="canvas"><svg viewBox="0 0 40 60"><path d="M20 4C8 14 8 34 20 52 32 34 32 14 20 4Z" fill="#7a3b7e" opacity=".85"/><path d="M20 12v46" stroke="#fbe3d3" stroke-width="1.6"/></svg></div>
+<div class="chair"></div>
+</div>
+</div>
+<div class="feats"><div class="wrap">
+<div><b>🌷</b><span>مساحة آمنة<br>للتعبير والهدوء</span></div>
+<div><b>🤝</b><span>مجتمع إبداعي<br>وداعم</span></div>
+<div><b>🌱</b><span>ورش متنوعة<br>لكل المستويات</span></div>
+</div></div></header>
+
+<section id="gallery"><div class="wrap">
+<h2>معرض الطلاب</h2><p class="sub">اضغطي على أي لوحة لتكبيرها وقراءة حكايتها.</p>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section id="workshops"><div class="wrap">
+<h2>ورش الرسم</h2><p class="sub">الورش المتاحة حالياً، والحجز برسالة واتساب واحدة.</p>
+<div class="cards" id="cards"></div>
+</div></section>
+
+<section id="about"><div class="wrap">
+<h2>عن المدربة</h2>
+<p>أنا حبيبة، أرسم وأتعلّم الرسم منذ أكثر من عشر سنوات، وما زال الورق الأبيض يشدّني كل يوم كأنها أول مرة. أحب أن أشارك ما تعلّمته مع كل من يعشق الفن مثلي، بالرصاص والألوان والفرشاة، وبهدوء وبدون تعقيد. هنا تجدون مساحة دافئة نرسم فيها معاً، ونكتشف أن لكل واحدة لمستها الخاصة 💜</p>
+<a class="btn wa" id="waContact" target="_blank" rel="noopener">تواصلي معي على واتساب</a>
+<a class="btn alt" href="https://www.instagram.com/argwan.zone" target="_blank" rel="noopener">إنستجرام</a>
+</div></section>
+</div>
+
+<dialog id="dlg"><button class="x" aria-label="إغلاق" onclick="dlg.close()">×</button>
+<div class="dlg"><img id="dImg" alt=""><div><h3 id="dName"></h3><p id="dAge"></p><p id="dDesc"></p></div></div></dialog>
+
+<!-- لوحة التحكم -->
+<div id="adminView"><div class="wrap">
+<div class="panel" id="loginBox"><h3>دخول الأدمن</h3>
+<label>الإيميل<input id="email" type="email" autocomplete="username"></label>
+<label>كلمة السر<input id="pass" type="password" autocomplete="current-password"></label>
+<p><button class="btn" style="margin-top:14px" onclick="login()">دخول</button></p><p class="msg" id="loginMsg"></p></div>
+
+<div id="dash" hidden>
+<p><button class="btn sm del" onclick="logout()">تسجيل الخروج</button></p><br>
+<div class="panel"><h3>إضافة لوحة</h3>
+<label>اسم الطالب<input id="aName"></label>
+<label>العمر<input id="aAge" type="number" min="3" max="99"></label>
+<label>وصف اللوحة أو الخامات<textarea id="aDesc" rows="2"></textarea></label>
+<label>صورة اللوحة<input id="aFile" type="file" accept="image/*"></label>
+<p><button class="btn" style="margin-top:14px" onclick="addArt()">رفع اللوحة</button></p><p class="msg" id="aMsg"></p>
+<div id="aList"></div></div>
+
+<div class="panel"><h3 id="wTitle">إضافة ورشة</h3>
+<input type="hidden" id="wId">
+<label>اسم الورشة<input id="wName"></label>
+<label>الميعاد<input id="wDate" placeholder="الجمعة 10 يناير، 5 مساءً"></label>
+<label>المكان أو أونلاين<input id="wPlace"></label>
+<label>التفاصيل<textarea id="wDet" rows="2"></textarea></label>
+<label>السعر<input id="wPrice" placeholder="300 جنيه"></label>
+<p><button class="btn" style="margin-top:14px" onclick="saveWs()">حفظ الورشة</button></p><p class="msg" id="wMsg"></p>
+<div id="wList"></div></div>
+</div></div></div>
+
+<footer>© أرجوان — مساحة للإبداع · <a href="#admin">دخول الأدمن</a></footer>
+
+<script>
+/* ===== الإعدادات: غيّري هذه القيم الثلاث فقط ===== */
+const SUPABASE_URL = "https://chhwuuoaaogjdmnjohzw.supabase.co";            // مثال: https://xxxx.supabase.co
+const SUPABASE_KEY = "sb_publishable_e_DQ0XgQ_JdhQT4AZ6BD7A_I44mZ05Z";            // anon public key
+const WHATSAPP = "201272423531";    // رقمك بصيغة دولية بدون +
+/* ================================================ */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const sb = (SUPABASE_URL && SUPABASE_KEY) ? supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+const svg = (a, b) => "data:image/svg+xml," + encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'><defs><radialGradient id='g' cx='50%' cy='40%'><stop offset='0' stop-color='${a}'/><stop offset='1' stop-color='${b}'/></radialGradient></defs><rect width='400' height='500' fill='url(#g)'/></svg>`);
+const DEMO_ART = [
+  {id:"d1", student_name:"سلمى", age:9, description:"ألوان مائية على ورق: غروب فوق البحر.", image_url:svg("#f6d58e","#9b62ad")},
+  {id:"d2", student_name:"يوسف", age:12, description:"أكريليك على كانفاس: زهور بنفسجية.", image_url:svg("#e9a9b9","#5b2d6e")},
+  {id:"d3", student_name:"نور", age:15, description:"ألوان خشبية: بورتريه لجدتي.", image_url:svg("#e2c98a","#c8708f")}
+];
+const DEMO_WS = [{id:"w1", title:"ورشة الألوان المائية للمبتدئين", date_text:"الجمعة القادمة، 5 مساءً", place:"أونلاين", details:"تعلّم الخلط والتدرج وتنفيذ لوحة غروب كاملة.", price:"250 جنيه"}];
+
+async function loadSite(){
+  let art = DEMO_ART, ws = DEMO_WS;
+  if (sb){
+    const a = await sb.from("artworks").select("*").order("created_at",{ascending:false});
+    const w = await sb.from("workshops").select("*").order("created_at",{ascending:false});
+    art = a.data || []; ws = w.data || [];
+  }
+  $("grid").innerHTML = art.length ? art.map(x => `<button class="frame" onclick="openArt('${esc(x.id)}')"><img src="${esc(x.image_url)}" alt="لوحة ${esc(x.student_name)}" loading="lazy"><span>${esc(x.student_name)}</span></button>`).join("") : `<div class="empty">المعرض قيد التجهيز، تابعونا قريباً.</div>`;
+  window._art = art;
+  $("cards").innerHTML = ws.length ? ws.map(x => {
+    const msg = encodeURIComponent("مرحباً، أرغب في الحجز في ورشة: " + x.title);
+    return `<article class="card"><h3>${esc(x.title)}</h3><ul><li>🗓 ${esc(x.date_text)}</li><li>📍 ${esc(x.place)}</li></ul><p>${esc(x.details)}</p><div class="price">${esc(x.price)}</div><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${msg}">احجزي عبر واتساب</a></article>`;
+  }).join("") : `<div class="empty">لا توجد ورش متاحة حالياً، تابعونا قريباً 💜</div>`;
+  window._ws = ws;
+}
+function openArt(id){
+  const x = window._art.find(a => String(a.id) === id); if(!x) return;
+  $("dImg").src = x.image_url; $("dImg").alt = "لوحة " + x.student_name;
+  $("dName").textContent = x.student_name;
+  $("dAge").textContent = x.age ? "العمر: " + x.age + " سنة" : "";
+  $("dDesc").textContent = x.description || "";
+  dlg.showModal();
+}
+$("waContact").href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent("مرحباً، عندي استفسار عن استوديو أرجوان")}`;
+dlg.addEventListener("click", e => { if(e.target === dlg) dlg.close(); });
+
+/* ===== الأدمن ===== */
+async function route(){
+  const admin = location.hash === "#admin";
+  $("adminView").style.display = admin ? "block" : "none";
+  $("siteView").style.display = admin ? "none" : "block";
+  if (admin) await checkSession();
+}
+async function checkSession(){
+  if(!sb){ $("loginMsg").textContent = "اربطي Supabase أولاً (راجعي خطوات الإعداد)."; return; }
+  const {data} = await sb.auth.getSession();
+  const on = !!data.session;
+  $("loginBox").hidden = on; $("dash").hidden = !on;
+  if (on) refreshAdmin();
+}
+async function login(){
+  const {error} = await sb.auth.signInWithPassword({email:$("email").value.trim(), password:$("pass").value});
+  if (error) { $("loginMsg").textContent = "الإيميل أو كلمة السر غير صحيحين."; return; }
+  $("pass").value = ""; checkSession();
+}
+async function logout(){ await sb.auth.signOut(); checkSession(); }
+async function refreshAdmin(){
+  await loadSite();
+  $("aList").innerHTML = window._art.map(x => `<div class="row"><span><img src="${esc(x.image_url)}" alt="" style="vertical-align:middle">${esc(x.student_name)}</span><button class="btn sm del" onclick="delArt('${esc(x.id)}')">حذف</button></div>`).join("");
+  $("wList").innerHTML = window._ws.map(x => `<div class="row"><span>${esc(x.title)}</span><span><button class="btn sm" onclick="editWs('${esc(x.id)}')">تعديل</button> <button class="btn sm del" onclick="delWs('${esc(x.id)}')">حذف</button></span></div>`).join("");
+}
+async function addArt(){
+  const f = $("aFile").files[0], name = $("aName").value.trim();
+  if(!f || !name){ $("aMsg").textContent = "اكتبي اسم الطالب واختاري صورة."; return; }
+  $("aMsg").textContent = "جاري الرفع...";
+  const path = Date.now() + "-" + f.name.replace(/[^\w.]/g,"_");
+  const up = await sb.storage.from("artworks").upload(path, f);
+  if (up.error){ $("aMsg").textContent = "فشل رفع الصورة: " + up.error.message; return; }
+  const url = sb.storage.from("artworks").getPublicUrl(path).data.publicUrl;
+  const ins = await sb.from("artworks").insert({student_name:name, age:$("aAge").value||null, description:$("aDesc").value, image_url:url, image_path:path});
+  if (ins.error){ $("aMsg").textContent = "فشل الحفظ: " + ins.error.message; return; }
+  ["aName","aAge","aDesc","aFile"].forEach(i => $(i).value = ""); $("aMsg").textContent = "تم رفع اللوحة ✓"; refreshAdmin();
+}
+async function delArt(id){
+  if(!confirm("حذف هذه اللوحة نهائياً؟")) return;
+  const x = window._art.find(a => String(a.id) === id);
+  if (x && x.image_path) await sb.storage.from("artworks").remove([x.image_path]);
+  await sb.from("artworks").delete().eq("id", id); refreshAdmin();
+}
+async function saveWs(){
+  const row = {title:$("wName").value.trim(), date_text:$("wDate").value, place:$("wPlace").value, details:$("wDet").value, price:$("wPrice").value};
+  if(!row.title){ $("wMsg").textContent = "اكتبي اسم الورشة."; return; }
+  const id = $("wId").value;
+  const r = id ? await sb.from("workshops").update(row).eq("id", id) : await sb.from("workshops").insert(row);
+  if (r.error){ $("wMsg").textContent = "فشل الحفظ: " + r.error.message; return; }
+  ["wId","wName","wDate","wPlace","wDet","wPrice"].forEach(i => $(i).value = ""); $("wTitle").textContent = "إضافة ورشة"; $("wMsg").textContent = "تم الحفظ ✓"; refreshAdmin();
+}
+function editWs(id){
+  const x = window._ws.find(w => String(w.id) === id);
+  $("wId").value = x.id; $("wName").value = x.title; $("wDate").value = x.date_text; $("wPlace").value = x.place; $("wDet").value = x.details; $("wPrice").value = x.price;
+  $("wTitle").textContent = "تعديل الورشة"; $("wName").scrollIntoView({behavior:"smooth"});
+}
+async function delWs(id){ if(!confirm("حذف هذه الورشة؟")) return; await sb.from("workshops").delete().eq("id", id); refreshAdmin(); }
+
+window.addEventListener("hashchange", route);
+loadSite().then(route);
+</script>
+</body>
+</html>
